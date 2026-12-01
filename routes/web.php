@@ -18,3 +18,8 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('auth');
+
+Route::get('/admin', function () {
+    abort_unless(auth()->check() && auth()->user()->is_admin, 403);
+    return view('admin');
+})->middleware('auth');

@@ -78,6 +78,10 @@ Open phpMyAdmin at http://localhost/phpmyadmin, log in with your MySQL credentia
 php artisan migrate
 ```
 
+```seed
+php artisan db:seed
+```
+
 ### 10. Start the server
 
 ```bash
@@ -85,6 +89,11 @@ php artisan serve
 ```
 
 Visit http://localhost:8000.
+
+# login as admin
+
+Email: admin@example.com
+Password: admin123
 
 ## Deploy to Railway
 
@@ -143,11 +152,11 @@ Railway deploys automatically on every push to your repo.
 
 ## Pages
 
-| Route | Description |
-|---|---|
-| `/` | Landing page |
-| `/register` | Create an account |
-| `/login` | Log in |
+| Route        | Description                  |
+| ------------ | ---------------------------- |
+| `/`          | Landing page                 |
+| `/register`  | Create an account            |
+| `/login`     | Log in                       |
 | `/dashboard` | Account overview (protected) |
 
 ## Tech Stack

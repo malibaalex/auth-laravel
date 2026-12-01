@@ -18,7 +18,7 @@ class AuthController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|email:rfc,dns|unique:users',
+            'email' => 'required|email|unique:users',
             'password' => 'required|string|min:6|confirmed',
         ], [
             'name.required' => 'Please enter your name.',
@@ -49,7 +49,7 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $request->validate([
-            'email' => 'required|email:rfc,dns',
+            'email' => 'required|email',
             'password' => 'required',
         ], [
             'email.required' => 'Please enter your email address.',
@@ -59,6 +59,11 @@ class AuthController extends Controller
 
         if (Auth::attempt($request->only('email', 'password'))) {
             $request->session()->regenerate();
+
+            if (Auth::user()->is_admin) {
+                return redirect('/admin');
+            }
+
             return redirect('/dashboard');
         }
 
